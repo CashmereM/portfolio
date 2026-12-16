@@ -1,45 +1,38 @@
-🌐 My Portfolio
+# 🌐 My Portfolio
 
 Welcome to my personal portfolio!
 
-This project showcases my profile, skills, projects, and experience through a modern and interactive website.
+This website showcases my profile, skills, projects and experience through a modern and interactive design.
 
-🤖 Built with AI
+## 🤖 AI-Powered Development
 
-This portfolio was created 100% with Claude AI, from the initial concept to the final implementation.
+This portfolio was created **100% with Claude AI**, from the initial idea to the final implementation.
 
-Claude was used throughout the development process to assist with:
+Claude AI was used for:
 
-Website design and layout.
-Frontend development.
-UI/UX improvements.
-Code generation and refinement.
-Responsive design.
-✨ Features
-Modern and clean user interface.
-Responsive design (desktop, tablet, and mobile).
-Personal introduction and profile.
-Skills and technologies showcase.
-Projects presentation.
-Contact information.
-🛠️ Technologies
+- UI/UX design
+- Frontend development
+- Website structure
+- Responsive design
+- Code generation and optimization
+- Visual improvements
 
-Developed with the technologies used in the project.
+## ✨ Features
 
-🚀 Getting Started
+- Modern and clean user interface
+- Fully responsive design
+- Personal introduction
+- Skills and technologies showcase
+- Projects presentation
+- Contact section
 
-To run the project locally:
+## 🛠️ Technologies
+
+The technologies used in this project are reflected in the source code.
+
+## 🚀 Installation
 
 Clone the repository:
-bash
+
+```bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-
-Open the project folder.
-Launch the website using your preferred local development environment.
-👨‍💻 About
-
-This portfolio represents my journey, creativity, and technical skills.
-
-It is also an experiment in AI-assisted development, demonstrating how Claude AI can be used as a development partner to turn ideas into a complete digital experience.
-
-⭐ Thank you for visiting my portfolio!

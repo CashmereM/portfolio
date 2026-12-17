@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Ibrahim Ahamada – Portfolio · Ingénieur systèmes embarqués</title>
-  <meta name="claude:search" content="Portfolio interactif d’Ibrahim Ahamada, étudiant ingénieur en systèmes embarqués (ECE Paris) en recherche d’alternance. Écran titre façon jeu vidéo avec portrait en pixel art, mode recruteur qui résume le CV en 30 secondes, fiche de personnage, constellations de compétences, journal de quêtes, sélection de niveaux pour les projets et dialogue de contact. Une île de La Réunion en 3D à explorer avec un mini-personnage : volcan, port, villes, plages, avion, créatures cachées et secrets. Thèmes clair et obscur.">
+  <meta name="claude:search" content="Portfolio interactif bilingue (français / anglais, selon la langue du navigateur, modifiable) d’Ibrahim Ahamada, étudiant ingénieur en systèmes embarqués (ECE Paris) en recherche d’alternance. Écran titre façon jeu vidéo avec portrait en pixel art, mode recruteur qui résume le CV en sections et cartes séparées, fiche de personnage, constellations de compétences, journal de quêtes, sélection de niveaux pour les projets et dialogue de contact. Une île de La Réunion en 3D à explorer avec un mini-personnage : volcan, port, villes, plages, avion, créatures cachées et secrets. Thèmes clair et obscur.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&family=Press+Start+2P&display=swap">
@@ -470,6 +470,29 @@
       .level { grid-template-columns: 64px 1fr; }
     }
 
+    /* ============ Langue, mode recruteur (sections et cartes bien séparées) ============ */
+    .tlang { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: clamp(12px, 3vw, 32px); }
+    .pill b { color: var(--acc); }
+    .t { margin-left: 5px; }
+    .dnav { position: sticky; top: 56px; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px -22px 0; padding: 10px 22px; background: var(--pop); border-bottom: 2px solid var(--edge); }
+    .dnav button { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 99px; border: 2px solid var(--c); font-weight: 800; font-size: 13px; color: var(--ink); }
+    .dnav button:hover, .dnav button:focus-visible { background: var(--c); color: #1b0f3a; }
+    .dsec { margin-top: 24px; border: 3px solid var(--c); border-radius: 14px; overflow: hidden; scroll-margin-top: 130px; }
+    .dh { margin: 0; padding: 10px 14px; display: flex; align-items: center; gap: 10px; background: var(--c); color: #1b0f3a; font-family: "Bungee", Impact, sans-serif; font-weight: 400; font-size: 15px; }
+    .dcards { display: grid; gap: 14px; padding: 14px; }
+    .dcard { padding: 12px 14px; border: 2px solid var(--edge); border-left: 7px solid var(--c); border-radius: 10px; }
+    .dcard header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+    .dcard h4 { margin: 0; font-size: 16px; font-weight: 800; }
+    .when { padding: 5px 8px; border-radius: 6px; background: var(--c); color: #1b0f3a; font-family: "Press Start 2P", monospace; font-size: 8px; white-space: nowrap; }
+    .where { margin: 3px 0 8px; color: var(--dim); font-size: 13px; font-weight: 800; }
+    .pts { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+    .dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; padding: 14px; }
+    .dgrid h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+    .dgrid p { margin: 0 0 4px; font-size: 14px; }
+    .pts.sm { margin: 0; font-size: 13px; }
+    .level .pts { margin: 8px 0; }
+    @media (max-width: 760px) { .dnav { margin: 16px -22px 0; } .tlang { top: 12px; } .title .tcard { margin-top: 40px; } }
+
   </style>
 </head>
 
@@ -478,28 +501,29 @@
   <div id="labels" aria-hidden="true"></div>
 
   <!-- ===== Écran titre : qui je suis, en 5 secondes ===== -->
-  <section class="title" id="title" aria-label="Écran d’accueil">
+  <section class="title" id="title" aria-label="Écran d’accueil / Start screen">
+    <div class="tlang"><button class="pill btn" type="button" data-act="lang"></button></div>
     <div class="tcard">
       <div class="frame">
-        <canvas class="portrait" id="heroPortrait" width="24" height="24" role="img" aria-label="Portrait en pixel art d’Ibrahim"></canvas>
-        <span class="tag">JOUEUR 1</span>
+        <canvas class="portrait" id="heroPortrait" width="24" height="24" role="img" aria-label="Pixel-art portrait"></canvas>
+        <span class="tag" data-i18n="player1">JOUEUR 1</span>
       </div>
       <div>
-        <p class="eyebrow">PORTFOLIO · ÉTUDIANT INGÉNIEUR</p>
+        <p class="eyebrow" data-i18n="eyebrow">PORTFOLIO · ÉTUDIANT INGÉNIEUR</p>
         <h1><span>Ibrahim</span><span>Ahamada</span></h1>
-        <p class="role">Alternance · Ingénieur Systèmes Embarqués</p>
+        <p class="role" data-i18n="role">Alternance · Ingénieur Systèmes Embarqués</p>
         <ul class="facts">
-          <li>🎓 Cycle ingénieur en systèmes embarqués · ECE Paris</li>
-          <li>💻 Développeur full stack · Java/Kotlin, Node.js, Vue.js, Docker</li>
-          <li>📍 Originaire du Port, La Réunion</li>
-          <li><span class="live"></span>Recherche une alternance</li>
+          <li data-i18n="fact1">🎓 Cycle ingénieur en systèmes embarqués · ECE Paris</li>
+          <li data-i18n="fact2">💻 Développeur full stack · Java/Kotlin, Node.js, Vue.js, Docker</li>
+          <li data-i18n="fact3">📍 Originaire du Port, La Réunion</li>
+          <li><span class="live"></span><span data-i18n="fact4">Recherche une alternance</span></li>
         </ul>
         <div class="cta">
-          <button class="go" type="button" data-act="start">▶ Explorer le portfolio</button>
-          <button class="go alt" type="button" data-act="recruiter">⚡ Mode recruteur · CV en 30 s</button>
-          <a class="go ghost" href="mailto:ibrahim.ahamada.pro@gmail.com">✉️ Me contacter</a>
+          <button class="go" type="button" data-act="start" data-i18n="b_start">▶ Explorer le portfolio</button>
+          <button class="go alt" type="button" data-act="recruiter" data-i18n="b_recruiter">⚡ Mode recruteur · CV en 30 s</button>
+          <a class="go ghost" href="mailto:ibrahim.ahamada.pro@gmail.com" data-i18n="b_contact">✉️ Me contacter</a>
         </div>
-        <p class="press">APPUIE SUR ENTRÉE POUR COMMENCER</p>
+        <p class="press" data-i18n="press">APPUIE SUR ENTRÉE POUR COMMENCER</p>
       </div>
     </div>
   </section>
@@ -510,20 +534,22 @@
       <canvas class="portrait" id="hudPortrait" width="24" height="24" aria-hidden="true"></canvas>
       <div>
         <b>Ibrahim A.</b>
-        <small>Ingénieur systèmes embarqués · en formation</small>
+        <small data-i18n="pc_role">Ingénieur systèmes embarqués · en formation</small>
         <div class="xp"><i id="xpBar"></i></div>
         <div class="xpl" id="xpLabel">QUÊTES 0/6</div>
       </div>
     </div>
     <div class="actions">
-      <button class="pill btn" type="button" data-act="recruiter">⚡<span class="t"> MODE RECRUTEUR</span></button>
-      <button class="pill btn" type="button" data-act="overview" id="ovBtn" aria-pressed="false"><span>🗺️</span><span class="t"> VUE D’ENSEMBLE</span></button>
-      <button class="pill btn" type="button" data-act="me">🧍<span class="t"> MOI</span></button>
-      <button class="pill btn" type="button" data-act="theme" id="themeBtn">🌙<span class="t"> OBSCUR</span></button>
+      <span class="pill" id="count">🔎 BESTIAIRE 0/5</span>
+      <button class="pill btn" type="button" data-act="lang"></button>
+      <button class="pill btn" type="button" data-act="recruiter"><span>⚡</span><span class="t" data-i18n="a_recruiter"></span></button>
+      <button class="pill btn" type="button" data-act="overview" id="ovBtn" aria-pressed="false"><span>🗺️</span><span class="t"></span></button>
+      <button class="pill btn" type="button" data-act="me"><span>🧍</span><span class="t" data-i18n="a_me"></span></button>
+      <button class="pill btn" type="button" data-act="theme" id="themeBtn"><span>🌙</span><span class="t"></span></button>
     </div>
   </header>
-  <p class="pill hint" id="hint">Touche l’île pour te déplacer · glisse pour tourner · molette ou pince pour zoomer · ZQSD / WASD · touches 1 à 6 : sections</p>
-  <nav class="hotbar" id="hotbar" aria-label="Sections du portfolio"></nav>
+  <p class="pill hint" id="hint" data-i18n="hint"></p>
+  <nav class="hotbar" id="hotbar" aria-label="Sections"></nav>
 
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="dlg" aria-labelledby="dt"><div class="win" id="win"></div></dialog>
@@ -532,16 +558,98 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     /* =====================================================================
-       1. CONTENU (d’après le CV d’Ibrahim) ET MODULES D’INTERFACE
-       Chaque section a sa propre « interface de jeu » :
-       fiche de personnage, carte du parcours, constellations,
-       journal de quêtes, sélection de niveau, dialogue de PNJ.
+       1. LANGUE, CONTENU (d’après le CV d’Ibrahim) ET MODULES D’INTERFACE
+       Langue : celle du navigateur (français si « fr », sinon anglais),
+       modifiable avec le bouton FR | EN (choix mémorisé).
        ===================================================================== */
+    const STR = {
+      fr: {
+        doc_title: "Ibrahim Ahamada – Portfolio · Ingénieur systèmes embarqués",
+        eyebrow: "PORTFOLIO · ÉTUDIANT INGÉNIEUR",
+        role: "Alternance · Ingénieur Systèmes Embarqués",
+        fact1: "🎓 Cycle ingénieur en systèmes embarqués · ECE Paris",
+        fact2: "💻 Développeur full stack · Java/Kotlin, Node.js, Vue.js, Docker",
+        fact3: "📍 Originaire du Port, La Réunion",
+        fact4: "Recherche une alternance",
+        b_start: "▶ Explorer le portfolio",
+        b_recruiter: "⚡ Mode recruteur · CV en 30 s",
+        b_contact: "✉️ Me contacter",
+        press: "APPUIE SUR ENTRÉE POUR COMMENCER",
+        player1: "JOUEUR 1",
+        pc_role: "Ingénieur systèmes embarqués · en formation",
+        quests: "QUÊTES",
+        a_recruiter: "MODE RECRUTEUR",
+        a_overview: "VUE D’ENSEMBLE",
+        a_back: "RETOUR",
+        a_me: "MOI",
+        a_light: "CLAIR",
+        a_dark: "OBSCUR",
+        hint: "Touche l’île pour te déplacer · glisse pour tourner · molette ou pince pour zoomer · ZQSD / WASD pour marcher · flèches pour orienter la caméra · touches 1 à 6 : sections",
+        lang_label: "Changer de langue : passer en anglais",
+        quests_done: "Toutes les quêtes sont terminées ! La touche R ouvre le dossier de candidature.",
+        noclip_on: "Noclip réussi… Niveau 0. Bonne chance. (retape « noclip » pour sortir)",
+        noclip_off: "Tu as retrouvé la réalité. Ouf.",
+        water: "On ne marche pas sur l’eau… 🌊",
+        itsme: "C’est moi ! 👋",
+        bestiary: "BESTIAIRE",
+        already: "Déjà dans le bestiaire : {n}.",
+        wild_new: "{w} apparaît ! Ajouté au bestiaire.",
+        bestiary_all: "Bestiaire complet ! Pour les curieux : mon API de recherche de Pokémon t’attend dans PROJETS.",
+        to_france: "✈ Vers la France"
+      },
+      en: {
+        doc_title: "Ibrahim Ahamada – Portfolio · Embedded systems engineer",
+        eyebrow: "PORTFOLIO · ENGINEERING STUDENT",
+        role: "Work-study · Embedded Systems Engineer",
+        fact1: "🎓 Engineering degree in embedded systems · ECE Paris",
+        fact2: "💻 Full-stack developer · Java/Kotlin, Node.js, Vue.js, Docker",
+        fact3: "📍 From Le Port, Réunion Island (France)",
+        fact4: "Looking for a work-study placement (apprenticeship)",
+        b_start: "▶ Explore the portfolio",
+        b_recruiter: "⚡ Recruiter mode · CV in 30 s",
+        b_contact: "✉️ Contact me",
+        press: "PRESS ENTER TO START",
+        player1: "PLAYER 1",
+        pc_role: "Embedded systems engineer · in training",
+        quests: "QUESTS",
+        a_recruiter: "RECRUITER MODE",
+        a_overview: "OVERVIEW",
+        a_back: "BACK",
+        a_me: "ME",
+        a_light: "LIGHT",
+        a_dark: "DARK",
+        hint: "Tap the island to move · drag to rotate · wheel or pinch to zoom · WASD / ZQSD to walk · arrow keys to turn the camera · keys 1–6: sections",
+        lang_label: "Switch language to French",
+        quests_done: "All quests complete! Press R to open the application file.",
+        noclip_on: "Noclip successful… Level 0. Good luck. (type “noclip” again to leave)",
+        noclip_off: "You’re back in reality. Phew.",
+        water: "You can’t walk on water… 🌊",
+        itsme: "That’s me! 👋",
+        bestiary: "BESTIARY",
+        already: "Already in the bestiary: {n}.",
+        wild_new: "{w} appears! Added to the bestiary.",
+        bestiary_all: "Bestiary complete! For the curious: my Pokémon search API is waiting in PROJECTS.",
+        to_france: "✈ To France"
+      }
+    };
+    function detectLang() {
+      try {
+        const saved = localStorage.getItem("lang");
+        if (saved === "fr" || saved === "en") return saved;
+      } catch (e) { /* stockage indisponible : on ignore */ }
+      const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "fr";
+      return /^fr/i.test(nav) ? "fr" : "en";
+    }
+    let LANG = detectLang();
+    const tr = (key) => (STR[LANG] && STR[LANG][key]) || STR.fr[key] || key;
+    const tx = (fr, en) => (LANG === "en" ? en : fr);
+
     const ME = {
       email: "ibrahim.ahamada.pro@gmail.com",
       github: "https://github.com/CashmereM"
     };
     const tags = (list) => `<ul class="tags">${list.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+    const bullets = (list, cls = "pts") => `<ul class="${cls}">${list.map((p) => `<li>${p}</li>`).join("")}</ul>`;
 
     /* ---------- Portrait pixel art (grille 24 × 24) ---------- */
     function drawPortrait(canvas, blink = false) {
@@ -571,15 +679,90 @@
     }
     function drawPortraits(root) { root.querySelectorAll("canvas.portrait").forEach((c) => drawPortrait(c)); }
 
-    /* ---------- Constellations de compétences ---------- */
-    const SKY = [
-      { name: "Langages", color: "#ffd23f", stars: ["Java", "Kotlin", "Go", "Python", "JavaScript", "TypeScript", "PHP"] },
+    /* ---------- Données du CV (une seule source pour les fenêtres et le dossier) ---------- */
+    const skyGroups = () => [
+      { name: tx("Langages", "Languages"), color: "#ffd23f", stars: ["Java", "Kotlin", "Go", "Python", "JavaScript", "TypeScript", "PHP"] },
       { name: "Web & API", color: "#ff7aa8", stars: ["Node.js", "Express", "Vue.js", "React.js", "Spring Boot", "Symfony", "Electron"] },
       { name: "Mobile", color: "#5ee6da", stars: ["Android", "Jetpack Compose", "Kotlin"] },
-      { name: "Données", color: "#a9ccff", stars: ["PostgreSQL", "MongoDB", "Neo4j", "MySQL"] },
-      { name: "DevOps & réseaux", color: "#b36bff", stars: ["Docker", "Podman", "Jenkins", "Git", "Linux", "Nginx", "iptables", "DNS", "DHCP", "VLAN"] },
-      { name: "Méthodes", color: "#ffc233", stars: ["Agile · Scrum", "Kanban", "UML"] }
+      { name: tx("Données", "Data"), color: "#a9ccff", stars: ["PostgreSQL", "MongoDB", "Neo4j", "MySQL"] },
+      { name: tx("DevOps & réseaux", "DevOps & networking"), color: "#b36bff", stars: ["Docker", "Podman", "Jenkins", "Git", "Linux", "Nginx", "iptables", "DNS", "DHCP", "VLAN"] },
+      { name: tx("Méthodes", "Methods"), color: "#ffc233", stars: ["Agile · Scrum", "Kanban", "UML"] }
     ];
+    const experience = () => [{
+      title: tx("Développeur Full Stack · stage", "Full-Stack Developer · internship"),
+      org: "Florentin Bonnay · Nantes",
+      when: tx("Avril – juin 2025 · 10 semaines", "April – June 2025 · 10 weeks"),
+      points: [
+        tx("Développement d’une application de création et de gestion d’avoirs et de factures", "Built an application to create and manage invoices and credit notes"),
+        tx("Création d’interfaces utilisateur intuitives, adaptées aux besoins du client", "Designed intuitive user interfaces tailored to the client’s needs"),
+        tx("Optimisation des performances de l’application et résolution des bugs", "Optimized application performance and fixed bugs")
+      ],
+      tech: ["Node.js", "Vue.js", "Electron.js"]
+    }];
+    const projects = () => [
+      {
+        n: "1-1", c: "#ff5a1f",
+        title: tx("Suivi de traitements médicamenteux", "Medication treatment tracker"),
+        where: tx("Projet universitaire · IUT de Nantes", "University project · IUT de Nantes"),
+        when: tx("Oct. 2025 – janv. 2026", "Oct. 2025 – Jan. 2026"),
+        points: [
+          tx("Application Android (Kotlin, Jetpack Compose) de suivi et de rappel des prises de médicaments", "Android app (Kotlin, Jetpack Compose) to track and remind medication intake"),
+          tx("API de recherche de médicaments", "Medication search API"),
+          tx("Chaîne d’intégration et de déploiement continus (Jenkins, Docker)", "Continuous integration and deployment pipeline (Jenkins, Docker)"),
+          tx("Infrastructure de production des services back-end (PostgreSQL, Neo4j, Nginx)", "Production infrastructure for the back-end services (PostgreSQL, Neo4j, Nginx)")
+        ],
+        tech: ["Kotlin", "Android", "Jetpack Compose", "Jenkins", "Docker", "PostgreSQL", "Neo4j", "Nginx"]
+      },
+      {
+        n: "1-2", c: "#19d3c5",
+        title: tx("API de recherche de Pokémon", "Pokémon search API"),
+        where: tx("Projet universitaire · IUT de Nantes", "University project · IUT de Nantes"),
+        when: tx("Oct. 2025 – janv. 2026", "Oct. 2025 – Jan. 2026"),
+        points: [
+          tx("Plusieurs API REST pour la recherche de Pokémon et la gestion des utilisateurs", "Several REST APIs for Pokémon search and user management"),
+          tx("Mise en place et configuration de la base de données", "Database setup and configuration")
+        ],
+        tech: ["Node.js", "Express.js", "MongoDB", "Docker"]
+      },
+      {
+        n: "1-3", c: "#ffc233",
+        title: tx("Site e-commerce de coques de téléphone", "Phone-case e-commerce website"),
+        where: "",
+        when: tx("Oct. 2024 – janv. 2025", "Oct. 2024 – Jan. 2025"),
+        points: [
+          tx("Développement d’un site e-commerce de vente de coques de téléphone", "Developed an e-commerce website selling phone cases"),
+          tx("Mise en place et configuration de la base de données", "Database setup and configuration"),
+          tx("Création et implémentation de l’interface utilisateur", "User interface design and implementation")
+        ],
+        tech: ["PHP", "Symfony", "HTML/CSS", "MongoDB", "Docker"]
+      }
+    ];
+    const education = () => [
+      {
+        c: "#ffc233", icon: "🤖", place: "Paris",
+        title: tx("Cycle ingénieur en systèmes embarqués", "Engineering degree in embedded systems"),
+        org: tx("ECE Paris · École Centrale d’Électronique", "ECE Paris · École Centrale d’Électronique (engineering school)"),
+        when: tx("2026 – en cours", "2026 – ongoing")
+      },
+      {
+        c: "#19d3c5", icon: "💻", place: "Nantes",
+        title: tx("BUT Informatique", "BUT in Computer Science (bachelor’s level)"),
+        org: tx("IUT de Nantes", "IUT de Nantes (university institute of technology)"),
+        when: "2022 – 2026"
+      },
+      {
+        c: "#ff5a1f", icon: "🏝️", place: tx("Le Port, La Réunion", "Le Port, Réunion Island"),
+        title: tx("Baccalauréat général", "General baccalaureate (high-school diploma)"),
+        org: tx("Lycée Jean-Hinglo", "Jean-Hinglo high school"),
+        when: "2019 – 2022"
+      }
+    ];
+    const volunteering = () => [
+      { title: "DevFest Nantes 2025", org: "GDG Nantes", when: tx("15 au 17 octobre 2025", "October 15–17, 2025") },
+      { title: "Agile Tour Nantes 2025", org: "IUT de Nantes", when: tx("29 au 31 octobre 2025", "October 29–31, 2025") }
+    ];
+
+    /* ---------- Constellations de compétences ---------- */
     function skyMarkup(group, gi) {
       const n = group.stars.length;
       const pts = group.stars.map((name, i) => ({
@@ -587,7 +770,7 @@
         x: n === 1 ? 300 : 55 + (490 * i) / (n - 1),
         y: 170 + Math.sin(i * 1.9 + gi * 2.3) * 80
       }));
-      let svg = `<svg viewBox="0 0 600 340" role="img" aria-label="Constellation ${group.name} : ${group.stars.join(", ")}">`;
+      let svg = `<svg viewBox="0 0 600 340" role="img" aria-label="${group.name} : ${group.stars.join(", ")}">`;
       for (let k = 0; k < 46; k++) {
         const cx = Math.abs(Math.sin(k * 12.9 + gi * 3.1)) * 600;
         const cy = Math.abs(Math.sin(k * 78.2 + gi * 1.7)) * 340;
@@ -604,84 +787,67 @@
       return svg + "</svg>";
     }
 
-    /* ---------- Projets ---------- */
-    const PROJECTS = [
-      {
-        n: "1-1", c: "#ff5a1f", title: "Suivi de traitements médicamenteux",
-        when: "Octobre 2025 – janvier 2026 · projet universitaire, IUT de Nantes",
-        text: "Application Android complexe de suivi et de rappel des prises de médicaments. Architecture complète : application Android, API de recherche de médicaments, chaîne d’intégration et de déploiement continus, et infrastructure de production des services back-end.",
-        tech: ["Kotlin", "Android", "Jetpack Compose", "Jenkins", "Docker", "PostgreSQL", "Neo4j", "Nginx"]
-      },
-      {
-        n: "1-2", c: "#19d3c5", title: "API de recherche de Pokémon",
-        when: "Octobre 2025 – janvier 2026 · projet universitaire, IUT de Nantes",
-        text: "Développement de plusieurs API REST pour la recherche de Pokémon et la gestion des utilisateurs, avec mise en place et configuration de la base de données.",
-        tech: ["Node.js", "Express.js", "MongoDB", "Docker"]
-      },
-      {
-        n: "1-3", c: "#ffc233", title: "Site e-commerce de coques de téléphone",
-        when: "Octobre 2024 – janvier 2025",
-        text: "Développement d’un site e-commerce : configuration de la base de données, création et implémentation de l’interface utilisateur.",
-        tech: ["PHP", "Symfony", "HTML/CSS", "MongoDB", "Docker"]
-      }
-    ];
-
     /* ---------- Rendu de chaque fenêtre ---------- */
     function renderProfil() {
       return `
         <div class="sheet">
-          <div class="frame"><canvas class="portrait" width="24" height="24" aria-hidden="true"></canvas><span class="tag">JOUEUR 1</span></div>
+          <div class="frame"><canvas class="portrait" width="24" height="24" aria-hidden="true"></canvas><span class="tag">${tr("player1")}</span></div>
           <div>
             <h3 class="nm">Ibrahim Ahamada</h3>
-            <p class="cls">Classe : Ingénieur Systèmes Embarqués <span class="meta">(en formation)</span></p>
-            <p>Étudiant en 1re année du cycle ingénieur en systèmes embarqués à l’ECE Paris. Ma passion pour le développement logiciel et mon goût pour les défis m’ont naturellement conduit vers les systèmes embarqués.</p>
+            <p class="cls">${tx("Classe : Ingénieur Systèmes Embarqués", "Class: Embedded Systems Engineer")} <span class="meta">${tx("(en formation)", "(in training)")}</span></p>
+            <p>${tx("Étudiant en 1re année du cycle ingénieur en systèmes embarqués à l’ECE Paris. Ma passion pour le développement logiciel et mon goût pour les défis m’ont naturellement conduit vers les systèmes embarqués.",
+                    "First-year student in the embedded systems engineering program at ECE Paris. My passion for software development and my taste for challenges naturally led me toward embedded systems.")}</p>
             <dl class="kv">
-              <dt>Quête principale</dt><dd>Alternance en systèmes embarqués ou en IT</dd>
-              <dt>Origine</dt><dd>Le Port, La Réunion</dd>
-              <dt>Base actuelle</dt><dd>Sens, France</dd>
-              <dt>Langue</dt><dd>Anglais (B2)</dd>
+              <dt>${tx("Quête principale", "Main quest")}</dt><dd>${tx("Alternance en systèmes embarqués ou en IT", "Work-study (apprenticeship) in embedded systems or IT")}</dd>
+              <dt>${tx("Origine", "Origin")}</dt><dd>${tx("Le Port, La Réunion", "Le Port, Réunion Island (France)")}</dd>
+              <dt>${tx("Base actuelle", "Current base")}</dt><dd>Sens, France</dd>
+              <dt>${tx("Langue", "Language")}</dt><dd>${tx("Anglais (B2)", "English (B2)")}</dd>
             </dl>
           </div>
         </div>
-        <h4 class="sec-t">ATTRIBUTS</h4>
-        ${tags(["Curieux", "Rigoureux", "Esprit d’équipe", "Autonome"])}
-        <h4 class="sec-t">SUCCÈS DÉBLOQUÉS</h4>
+        <h4 class="sec-t">${tx("ATTRIBUTS", "ATTRIBUTES")}</h4>
+        ${tags([tx("Curieux", "Curious"), tx("Rigoureux", "Rigorous"), tx("Esprit d’équipe", "Team player"), tx("Autonome", "Self-reliant")])}
+        <h4 class="sec-t">${tx("SUCCÈS DÉBLOQUÉS", "UNLOCKED ACHIEVEMENTS")}</h4>
         <div class="badges">
-          <span class="badge">🏆 Bénévole · DevFest Nantes 2025</span>
-          <span class="badge">🏆 Bénévole · Agile Tour Nantes 2025</span>
-          <span class="badge">🧗 Escalade · 3 ans</span>
-          <span class="badge">📖 Romans de fantasy</span>
+          <span class="badge">🏆 ${tx("Bénévole", "Volunteer")} · DevFest Nantes 2025</span>
+          <span class="badge">🏆 ${tx("Bénévole", "Volunteer")} · Agile Tour Nantes 2025</span>
+          <span class="badge">🧗 ${tx("Escalade · 3 ans", "Climbing · 3 years")}</span>
+          <span class="badge">📖 ${tx("Romans de fantasy", "Fantasy novels")}</span>
         </div>
-        <h4 class="sec-t">CÔTÉ JOUEUR</h4>
-        <p>Fan de jeux vidéo et d’animes. Mes préférés : la série Kingdom Hearts, Mario, Skyrim, Clair Obscur: Expedition 33, des jeux d’horreur façon Backrooms… et beaucoup d’autres. Des univers très différents, et c’est justement ce mélange de couleurs que j’aime.</p>
-        <p class="meta">Psst… il y a des secrets cachés sur l’île, et même sur ton clavier.</p>`;
+        <h4 class="sec-t">${tx("CÔTÉ JOUEUR", "GAMER SIDE")}</h4>
+        <p>${tx("Fan de jeux vidéo et d’animes. Mes préférés : la série Kingdom Hearts, Mario, Skyrim, Clair Obscur: Expedition 33, des jeux d’horreur façon Backrooms… et beaucoup d’autres. Des univers très différents, et c’est justement ce mélange de couleurs que j’aime.",
+                "Video game and anime fan. Favorites: the Kingdom Hearts series, Mario, Skyrim, Clair Obscur: Expedition 33, Backrooms-style horror games… and many more. Very different worlds, and that mix of colors is exactly what I like.")}</p>
+        <p class="meta">${tx("Psst… il y a des secrets cachés sur l’île, et même sur ton clavier.", "Psst… there are secrets hidden on the island, and even on your keyboard.")}</p>`;
     }
 
     function renderFormation() {
+      const [ece, iut, lycee] = education();
+      const node = (e, c, lines) => `<div class="node" style="--c:${c}"><div class="dot">${e.icon}</div><b>${e.org.split(" · ")[0]}</b><span>${e.place}</span><em>${e.title}<br>${e.when}</em></div>`;
       return `
-        <p>Pour poursuivre mes études, j’ai quitté La Réunion pour la France.</p>
+        <p>${tx("Pour poursuivre mes études, j’ai quitté La Réunion pour la France.", "To continue my studies, I left Réunion Island for mainland France.")}</p>
         <div class="route">
-          <div class="node" style="--c:#ff5a1f"><div class="dot">🏝️</div><b>Lycée Jean-Hinglo</b><span>Le Port, La Réunion</span><em>Baccalauréat général<br>2019 – 2022</em></div>
-          <div class="link"><span>✈️</span>Départ de l’île</div>
-          <div class="node" style="--c:#19d3c5"><div class="dot">💻</div><b>IUT de Nantes</b><span>Nantes</span><em>BUT Informatique<br>2022 – 2026</em></div>
+          ${node(lycee, lycee.c)}
+          <div class="link"><span>✈️</span>${tx("Départ de l’île", "Leaving the island")}</div>
+          ${node(iut, iut.c)}
           <div class="link"><span>➜</span>Paris</div>
-          <div class="node" style="--c:#ffc233"><div class="dot">🤖</div><b>ECE Paris</b><span>École Centrale d’Électronique</span><em>Cycle ingénieur en systèmes embarqués<br>2026 – en cours</em></div>
+          ${node(ece, ece.c)}
         </div>`;
     }
 
     function renderCompetences() {
       return `
-        <p class="meta">Choisis une constellation : chaque étoile est une technologie utilisée en cours, en stage ou en projet.</p>
+        <p class="meta">${tx("Choisis une constellation : chaque étoile est une technologie utilisée en cours, en stage ou en projet.", "Pick a constellation: each star is a technology used in class, during my internship or in a project.")}</p>
         <div class="sky">
-          <nav aria-label="Constellations">${SKY.map((g, i) => `<button type="button" data-i="${i}" style="--c:${g.color}" aria-pressed="${i === 0}">${g.name}</button>`).join("")}</nav>
+          <nav aria-label="Constellations">${skyGroups().map((g, i) => `<button type="button" data-i="${i}" style="--c:${g.color}" aria-pressed="${i === 0}">${g.name}</button>`).join("")}</nav>
           <div class="stage" aria-live="polite"></div>
         </div>`;
     }
     function afterCompetences(root) {
       const stage = root.querySelector(".stage");
       const buttons = root.querySelectorAll(".sky nav button");
+      const groups = skyGroups();
       const show = (i) => {
-        stage.innerHTML = skyMarkup(SKY[i], i);
+        stage.innerHTML = skyMarkup(groups[i], i);
         buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
       };
       buttons.forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.i))));
@@ -689,44 +855,38 @@
     }
 
     function renderExperience() {
+      const e = experience()[0];
       return `
         <article class="quest" style="--c:#ffc233">
-          <span class="st">QUÊTE TERMINÉE</span>
-          <h3>Développeur Full Stack · stage</h3>
-          <p class="meta">Florentin Bonnay, Nantes · avril – juin 2025 (10 semaines)</p>
-          <ul class="obj">
-            <li>Développement d’une application de création et de gestion d’avoirs et de factures</li>
-            <li>Création d’interfaces utilisateur intuitives, adaptées aux besoins du client</li>
-            <li>Optimisation des performances de l’application et résolution des bugs</li>
-          </ul>
-          <h4 class="sec-t">BUTIN</h4>
-          ${tags(["Node.js", "Vue.js", "Electron.js"])}
+          <span class="st">${tx("QUÊTE TERMINÉE", "QUEST COMPLETE")}</span>
+          <h3>${e.title}</h3>
+          <p class="meta">${e.org} · ${e.when}</p>
+          <ul class="obj">${e.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+          <h4 class="sec-t">${tx("BUTIN", "LOOT")}</h4>
+          ${tags(e.tech)}
         </article>
         <article class="quest" style="--c:#2f8fff">
-          <span class="st alt">QUÊTE SECONDAIRE</span>
-          <h3>Engagement bénévole</h3>
-          <ul class="obj">
-            <li>DevFest Nantes 2025 · GDG Nantes · 15 au 17 octobre 2025</li>
-            <li>Agile Tour Nantes 2025 · IUT de Nantes · 29 au 31 octobre 2025</li>
-          </ul>
+          <span class="st alt">${tx("QUÊTE SECONDAIRE", "SIDE QUEST")}</span>
+          <h3>${tx("Engagement bénévole", "Volunteering")}</h3>
+          <ul class="obj">${volunteering().map((v) => `<li>${v.title} · ${v.org} · ${v.when}</li>`).join("")}</ul>
         </article>
-        <p class="meta">Mes projets universitaires et personnels sont dans la section « Projets ».</p>`;
+        <p class="meta">${tx("Mes projets sont dans la section « Projets ».", "My projects are in the “Projects” section.")}</p>`;
     }
 
     function renderProjets() {
       return `
-        <div class="levels">${PROJECTS.map((p) => `
+        <div class="levels">${projects().map((p) => `
           <article class="level" style="--c:${p.c}">
-            <div class="lv-n"><div><small>NIVEAU</small>${p.n}</div></div>
+            <div class="lv-n"><div><small>${tx("NIVEAU", "LEVEL")}</small>${p.n}</div></div>
             <div class="lv-b">
               <h3>${p.title}</h3>
-              <p class="meta">${p.when}</p>
-              <p>${p.text}</p>
+              <p class="meta">${[p.where, p.when].filter(Boolean).join(" · ")}</p>
+              ${bullets(p.points)}
               ${tags(p.tech)}
             </div>
           </article>`).join("")}
         </div>
-        <div class="cta"><a class="go alt" href="${ME.github}" target="_blank" rel="noopener">⌥ Voir mon GitHub</a></div>`;
+        <div class="cta"><a class="go alt" href="${ME.github}" target="_blank" rel="noopener">⌥ ${tx("Voir mon GitHub", "View my GitHub")}</a></div>`;
     }
 
     function renderContact() {
@@ -736,9 +896,9 @@
           <div class="bubble" id="said" aria-live="polite"></div>
         </div>
         <div class="choices" id="choices" hidden>
-          <a class="go" href="mailto:${ME.email}">✉️ Écrire à Ibrahim · ${ME.email}</a>
-          <a class="go alt" href="${ME.github}" target="_blank" rel="noopener">⌥ Voir son GitHub</a>
-          <button class="go ghost" type="button" data-act="recruiter">⚡ Ouvrir le dossier de candidature</button>
+          <a class="go" href="mailto:${ME.email}">✉️ ${tx("Écrire à Ibrahim", "Write to Ibrahim")} · ${ME.email}</a>
+          <a class="go alt" href="${ME.github}" target="_blank" rel="noopener">⌥ ${tx("Voir son GitHub", "See his GitHub")}</a>
+          <button class="go ghost" type="button" data-act="recruiter">⚡ ${tx("Ouvrir le dossier de candidature", "Open the application file")}</button>
         </div>`;
     }
     function typewriter(el, text, done) {
@@ -753,44 +913,78 @@
     function afterContact(root) {
       const choices = root.querySelector("#choices");
       typewriter(root.querySelector("#said"),
-        "Salut, voyageur ! Tu cherches un alternant en systèmes embarqués ou en IT ? Alors notre quête commune commence ici. Choisis une option :",
+        tx("Salut, voyageur ! Tu cherches un alternant en systèmes embarqués ou en IT ? Alors notre quête commune commence ici. Choisis une option :",
+           "Hi, traveler! Looking for an embedded systems or IT apprentice? Then our shared quest starts here. Pick an option:"),
         () => { choices.hidden = false; });
     }
 
+    /* ---------- Mode recruteur : un dossier en sections bien séparées ---------- */
     function renderDossier() {
-      const skills = SKY.map((g) => `<p class="entry"><b>${g.name} :</b> ${g.stars.join(", ")}</p>`).join("");
+      const card = (c, title, when, where, points, tech) => `
+        <article class="dcard" style="--c:${c}">
+          <header><h4>${title}</h4>${when ? `<span class="when">${when}</span>` : ""}</header>
+          ${where ? `<p class="where">${where}</p>` : ""}
+          ${points && points.length ? bullets(points) : ""}
+          ${tech && tech.length ? tags(tech) : ""}
+        </article>`;
+      const section = (id, c, ic, title, inner) => `<section class="dsec" id="${id}" style="--c:${c}"><h3 class="dh"><span>${ic}</span>${title}</h3>${inner}</section>`;
+      const nav = [
+        ["d-exp", "#ffc233", tx("Expérience", "Experience")],
+        ["d-proj", "#b36bff", tx("Projets", "Projects")],
+        ["d-edu", "#ff3d81", tx("Formation", "Education")],
+        ["d-skills", "#19d3c5", tx("Compétences", "Skills")],
+        ["d-more", "#2f8fff", tx("Autres", "More")]
+      ];
       return `
-        <p class="lead"><b>Ibrahim Ahamada</b> — étudiant en 1re année du cycle ingénieur en systèmes embarqués (ECE Paris). Je recherche une alternance en systèmes embarqués ou en IT.</p>
+        <p class="lead">${tx("<b>Ibrahim Ahamada</b> — étudiant en 1re année du cycle ingénieur en systèmes embarqués (ECE Paris). Je recherche une alternance en systèmes embarqués ou en IT.",
+                              "<b>Ibrahim Ahamada</b> — first-year student in the embedded systems engineering program at ECE Paris. I’m looking for a work-study placement (apprenticeship) in embedded systems or IT.")}</p>
         <div class="keys">
-          <div><b>🎓</b>Cycle ingénieur en systèmes embarqués · ECE Paris</div>
-          <div><b>💻</b>Full stack : Java/Kotlin, Node.js, Vue.js, Android</div>
-          <div><b>🛠️</b>DevOps &amp; réseaux : Docker, Jenkins, Nginx, VLAN</div>
-          <div><b>🔎</b>Recherche : alternance systèmes embarqués / IT</div>
+          <div><b>🎓</b>${tx("Cycle ingénieur en systèmes embarqués · ECE Paris", "Engineering degree in embedded systems · ECE Paris")}</div>
+          <div><b>💻</b>${tx("Full stack : Java/Kotlin, Node.js, Vue.js, Android", "Full stack: Java/Kotlin, Node.js, Vue.js, Android")}</div>
+          <div><b>🛠️</b>${tx("DevOps & réseaux : Docker, Jenkins, Nginx, VLAN", "DevOps & networking: Docker, Jenkins, Nginx, VLAN")}</div>
+          <div><b>🔎</b>${tx("Recherche : alternance en systèmes embarqués / IT", "Looking for: work-study (apprenticeship) in embedded systems / IT")}</div>
         </div>
         <div class="cta">
           <a class="go" href="mailto:${ME.email}">✉️ ${ME.email}</a>
           <a class="go alt" href="${ME.github}" target="_blank" rel="noopener">⌥ GitHub</a>
         </div>
-        <h4 class="sec-t">EXPÉRIENCE</h4>
-        <p class="entry"><b>Développeur Full Stack (stage)</b> · Florentin Bonnay, Nantes · avril – juin 2025 (10 semaines)<br>Application de création et de gestion d’avoirs et de factures : interfaces utilisateur, optimisation des performances, correction de bugs. <span class="meta">Node.js, Vue.js, Electron.js</span></p>
-        <h4 class="sec-t">PROJETS</h4>
-        ${PROJECTS.map((p) => `<p class="entry"><b>${p.title}</b> · ${p.when}<br>${p.text} <span class="meta">${p.tech.join(", ")}</span></p>`).join("")}
-        <h4 class="sec-t">FORMATION</h4>
-        <p class="entry"><b>Cycle ingénieur en systèmes embarqués</b> · ECE Paris · 2026 – en cours<br><b>BUT Informatique</b> · IUT de Nantes · 2022 – 2026<br><b>Baccalauréat général</b> · Lycée Jean-Hinglo, Le Port · 2019 – 2022</p>
-        <h4 class="sec-t">COMPÉTENCES</h4>
-        ${skills}
-        <h4 class="sec-t">AUTRES</h4>
-        <p class="entry"><b>Langue :</b> anglais (B2) · <b>Bénévolat :</b> DevFest Nantes 2025, Agile Tour Nantes 2025 · <b>Centres d’intérêt :</b> escalade (3 ans), lecture (romans de fantasy), jeux vidéo</p>`;
+        <div class="dnav" role="navigation">${nav.map(([id, c, t]) => `<button type="button" data-to="${id}" style="--c:${c}">${t}</button>`).join("")}</div>
+        ${section("d-exp", "#ffc233", "💼", tx("EXPÉRIENCE", "EXPERIENCE"),
+          `<div class="dcards">${experience().map((e) => card("#ffc233", e.title, e.when, e.org, e.points, e.tech)).join("")}</div>`)}
+        ${section("d-proj", "#b36bff", "🕹️", tx("PROJETS", "PROJECTS"),
+          `<div class="dcards">${projects().map((p) => card(p.c, p.title, p.when, p.where, p.points, p.tech)).join("")}</div>`)}
+        ${section("d-edu", "#ff3d81", "🎓", tx("FORMATION", "EDUCATION"),
+          `<div class="dcards">${education().map((e) => card(e.c, e.title, e.when, `${e.org} · ${e.place}`)).join("")}</div>`)}
+        ${section("d-skills", "#19d3c5", "✨", tx("COMPÉTENCES", "SKILLS"),
+          `<div class="dgrid">${skyGroups().map((g) => `<div class="dcard" style="--c:${g.color}"><h4>${g.name}</h4>${tags(g.stars)}</div>`).join("")}</div>`)}
+        ${section("d-more", "#2f8fff", "➕", tx("AUTRES", "MORE"), `
+          <div class="dgrid">
+            <div class="dcard" style="--c:#2f8fff"><h4>${tx("Langue", "Language")}</h4><p>${tx("Anglais · niveau B2", "English · B2 level")}</p></div>
+            <div class="dcard" style="--c:#2f8fff"><h4>${tx("Engagement bénévole", "Volunteering")}</h4>${bullets(volunteering().map((v) => `${v.title} · ${v.when}`), "pts sm")}</div>
+            <div class="dcard" style="--c:#2f8fff"><h4>${tx("Centres d’intérêt", "Interests")}</h4>${bullets([tx("Escalade (3 ans)", "Climbing (3 years)"), tx("Lecture (romans de fantasy)", "Reading (fantasy novels)"), tx("Jeux vidéo", "Video games")], "pts sm")}</div>
+          </div>`)}`;
+    }
+    function afterDossier(root) {
+      const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      root.querySelectorAll(".dnav button").forEach((b) => {
+        b.addEventListener("click", () => root.querySelector("#" + b.dataset.to).scrollIntoView({ behavior: smooth, block: "start" }));
+      });
     }
 
     /* ---------- Sections du menu (la barre d’actions en bas de l’écran) ---------- */
     const SECTIONS = [
-      { id: "profil", label: "PROFIL", ic: "👤", sub: "Fiche de personnage", c: "#ff5a1f", focus: [55.285, -20.93], title: "FICHE DE PERSONNAGE", render: renderProfil },
-      { id: "formation", label: "FORMATION", ic: "🎓", sub: "Carte du parcours", c: "#ff3d81", focus: [55.455, -20.885], title: "CARTE DU PARCOURS", render: renderFormation },
-      { id: "competences", label: "COMPÉTENCES", ic: "✨", sub: "Constellations", c: "#19d3c5", focus: [55.40, -21.24], title: "CONSTELLATIONS DE COMPÉTENCES", render: renderCompetences, after: afterCompetences },
-      { id: "experience", label: "EXPÉRIENCE", ic: "📜", sub: "Journal de quêtes", c: "#ffc233", focus: [55.475, -21.33], title: "JOURNAL DE QUÊTES", render: renderExperience },
-      { id: "projets", label: "PROJETS", ic: "🕹️", sub: "Sélection de niveau", c: "#b36bff", focus: [55.71, -21.244], title: "SÉLECTION DE NIVEAU", render: renderProjets },
-      { id: "contact", label: "CONTACT", ic: "💬", sub: "Parler à Ibrahim", c: "#2f8fff", focus: [55.23, -21.06], title: "DIALOGUE", render: renderContact, after: afterContact }
+      { id: "profil", ic: "👤", c: "#ff5a1f", focus: [55.285, -20.93], render: renderProfil,
+        label: () => tx("PROFIL", "PROFILE"), sub: () => tx("Fiche de personnage", "Character sheet"), title: () => tx("FICHE DE PERSONNAGE", "CHARACTER SHEET") },
+      { id: "formation", ic: "🎓", c: "#ff3d81", focus: [55.455, -20.885], render: renderFormation,
+        label: () => tx("FORMATION", "EDUCATION"), sub: () => tx("Carte du parcours", "Journey map"), title: () => tx("CARTE DU PARCOURS", "JOURNEY MAP") },
+      { id: "competences", ic: "✨", c: "#19d3c5", focus: [55.40, -21.24], render: renderCompetences, after: afterCompetences,
+        label: () => tx("COMPÉTENCES", "SKILLS"), sub: () => tx("Constellations", "Constellations"), title: () => tx("CONSTELLATIONS DE COMPÉTENCES", "SKILL CONSTELLATIONS") },
+      { id: "experience", ic: "📜", c: "#ffc233", focus: [55.475, -21.33], render: renderExperience,
+        label: () => tx("EXPÉRIENCE", "EXPERIENCE"), sub: () => tx("Journal de quêtes", "Quest log"), title: () => tx("JOURNAL DE QUÊTES", "QUEST LOG") },
+      { id: "projets", ic: "🕹️", c: "#b36bff", focus: [55.71, -21.244], render: renderProjets,
+        label: () => tx("PROJETS", "PROJECTS"), sub: () => tx("Sélection de niveau", "Level select"), title: () => tx("SÉLECTION DE NIVEAU", "LEVEL SELECT") },
+      { id: "contact", ic: "💬", c: "#2f8fff", focus: [55.23, -21.06], render: renderContact, after: afterContact,
+        label: () => tx("CONTACT", "CONTACT"), sub: () => tx("Parler à Ibrahim", "Talk to Ibrahim"), title: () => tx("DIALOGUE", "DIALOGUE") }
     ];
 
     /* =====================================================================
@@ -800,7 +994,7 @@
        Expose : World.flyTo([lon, lat]), World.setOverview(bool).
        ===================================================================== */
     const World = (function () {
-      const stub = { flyTo() {}, clearFocus() {}, warp() {}, setOverview() {}, freeze() {}, follow() {}, takeOff() {}, toast() {} };
+      const stub = { flyTo() {}, clearFocus() {}, warp() {}, setOverview() {}, freeze() {}, follow() {}, takeOff() {}, toast() {}, refreshLang() {} };
       const T = window.THREE;
       const canvas = document.getElementById("gl");
       if (!T) return stub;
@@ -1262,30 +1456,6 @@
       }
       put(solar, 55.40, -21.24, 1.3);
 
-      /* ---------- Enseigne « 974 » sur les hauteurs de l’ouest (clin d’œil au département) ---------- */
-      const DIGITS = {
-        9: ["111", "101", "111", "001", "111"],
-        7: ["111", "001", "010", "010", "010"],
-        4: ["101", "101", "111", "001", "001"]
-      };
-      const sign = new T.Group();
-      const letters = new T.Group();
-      "974".split("").forEach((digit, di) => {
-        DIGITS[digit].forEach((row, line) => {
-          row.split("").forEach((bit, col) => {
-            if (bit !== "1") return;
-            box(letters, 0.9, 0.9, 0.5, "#ffd23f", di * 4 + col, 4 - line, 0);
-            box(letters, 1.05, 1.05, 0.3, "#1b0f3a", di * 4 + col, 4 - line, -0.3); // ombre portée
-          });
-        });
-      });
-      letters.position.set(-5, 0, 0);
-      sign.add(letters);
-      const [signX, signZ] = geo(55.285, -21.075);
-      sign.position.set(signX, Math.max(H(signX, signZ), 0.3) + 0.4, signZ);
-      sign.rotation.y = 0.8; // face à la caméra de l’écran d’accueil
-      sign.scale.setScalar(1.3);
-      statics.add(sign);
       bakeStatics();
 
       /* ---------- Mer de nuages autour des pitons ---------- */
@@ -1412,11 +1582,11 @@
       }
 
       const CREATURES = [
-        { id: "tectec", name: "tec-tec", build: buildTecTec, lon: 55.62, lat: -21.13, scale: 1.1, sea: false },
-        { id: "gecko", name: "gecko vert", build: buildGecko, lon: 55.58, lat: -21.345, scale: 1.1, sea: false },
-        { id: "tortue", name: "tortue marine", build: buildTortue, lon: 55.255, lat: -21.175, scale: 1.5, sea: true },
-        { id: "dauphin", name: "dauphin", build: buildDauphin, lon: 55.185, lat: -21.04, scale: 1.5, sea: true },
-        { id: "baleine", name: "baleine à bosse", build: buildBaleine, lon: 55.10, lat: -21.2, scale: 2.2, sea: true }
+        { id: "tectec", name: { fr: "tec-tec", en: "tec-tec (Réunion stonechat)" }, wild: { fr: "Un tec-tec sauvage", en: "A wild tec-tec" }, build: buildTecTec, lon: 55.62, lat: -21.13, scale: 1.1, sea: false },
+        { id: "gecko", name: { fr: "gecko vert", en: "green gecko" }, wild: { fr: "Un gecko vert sauvage", en: "A wild green gecko" }, build: buildGecko, lon: 55.58, lat: -21.345, scale: 1.1, sea: false },
+        { id: "tortue", name: { fr: "tortue marine", en: "sea turtle" }, wild: { fr: "Une tortue marine sauvage", en: "A wild sea turtle" }, build: buildTortue, lon: 55.255, lat: -21.175, scale: 1.5, sea: true },
+        { id: "dauphin", name: { fr: "dauphin", en: "dolphin" }, wild: { fr: "Un dauphin sauvage", en: "A wild dolphin" }, build: buildDauphin, lon: 55.185, lat: -21.04, scale: 1.5, sea: true },
+        { id: "baleine", name: { fr: "baleine à bosse", en: "humpback whale" }, wild: { fr: "Une baleine à bosse sauvage", en: "A wild humpback whale" }, build: buildBaleine, lon: 55.10, lat: -21.2, scale: 2.2, sea: true }
       ];
       const pickables = [];
       CREATURES.forEach((def) => {
@@ -1445,19 +1615,19 @@
       }
       function catchCreature(c) {
         const u = c.userData;
+        const def = u.def;
         u.pop = 1;
-        if (u.def.nod) { toast(u.def.msg); if (u.def.id === "avion") takeOff(); return; }
-        if (u.found) { toast(`Ton ${u.def.name} est déjà dans le bestiaire.`); return; }
+        if (def.nod) { // clins d’œil (îlot, avion) : un message, sans compter dans le bestiaire
+          toast(typeof def.msg === "string" ? def.msg : def.msg[LANG]);
+          if (def.id === "avion") takeOff();
+          return;
+        }
+        if (u.found) { toast(tr("already").replace("{n}", def.name[LANG])); return; }
         u.found = true;
         foundCount++;
-        countEl.textContent = `🔎 BESTIAIRE ${foundCount}/${CREATURES.length}`;
-        const star = mesh(new T.OctahedronGeometry(0.35, 0), "#ffd23f", 0, 2.2, 0);
-        c.add(star);
-        if (foundCount === CREATURES.length) {
-          toast("Bestiaire complet ! Pour les curieux : mon API de recherche de Pokémon t’attend dans PROJETS.");
-        } else {
-          toast(`Un ${u.def.name} sauvage apparaît ! Ajouté au bestiaire.`);
-        }
+        refreshLang();
+        c.add(mesh(new T.OctahedronGeometry(0.35, 0), "#ffd23f", 0, 2.2, 0));
+        toast(foundCount === CREATURES.length ? tr("bestiary_all") : tr("wild_new").replace("{w}", def.wild[LANG]));
       }
 
       const raycaster = new T.Raycaster();
@@ -1585,7 +1755,7 @@
       const [ix, iz] = geo(55.50, -21.50);
       islet.position.set(ix, 0, iz);
       islet.userData = {
-        def: { id: "islet", nod: true, scale: 1, msg: "Un îlot, un palmier penché, un fruit en forme d’étoile… ceux qui savent, savent." },
+        def: { id: "islet", nod: true, scale: 1, msg: { fr: "Un îlot, un palmier penché, un fruit en forme d’étoile… ceux qui savent, savent.", en: "A tiny island, a leaning palm tree, a star-shaped fruit… those who know, know." } },
         x: ix, z: iz, y: 0, found: false, pop: 0
       };
       scene.add(islet);
@@ -1608,7 +1778,7 @@
       const jetY = Math.max(H(rx, rz), 0.3) + 0.35;
       const JET_START = { x: rx - 3.5, z: rz }; // début de la piste
       jet.userData = {
-        def: { id: "avion", nod: true, scale: 1.3, msg: "Pour poursuivre mes études, j’ai quitté l’île et pris l’avion direction la France. ✈️" },
+        def: { id: "avion", nod: true, scale: 1.3, msg: { fr: "Pour poursuivre mes études, j’ai quitté l’île et pris l’avion direction la France. ✈️", en: "To continue my studies, I left the island and flew to France. ✈️" } },
         x: rx, z: rz, y: jetY, found: false, pop: 0
       };
       scene.add(jet);
@@ -1647,17 +1817,17 @@
 
       /* ---------- Étiquettes de la vue d’ensemble ---------- */
       const LABELS = [
-        ["Le Port ★", 55.285, -20.925, true], ["✈ Vers la France", 55.505, -20.895], ["Saint-Denis", 55.455, -20.87], ["Piton des Neiges", 55.48, -21.10],
+        ["Le Port ★", 55.285, -20.925, true], ["✈", 55.505, -20.895], ["Saint-Denis", 55.455, -20.87], ["Piton des Neiges", 55.48, -21.10],
         ["Piton de la Fournaise", 55.71, -21.244], ["Mafate", 55.42, -21.07], ["Salazie", 55.52, -21.06],
         ["Cilaos", 55.45, -21.15], ["Saint-Pierre", 55.48, -21.345], ["Saint-Gilles", 55.215, -21.05]
       ].concat(CITIES.filter((c) => c[3] >= 3 && !["Saint-Denis", "Saint-Pierre"].includes(c[0])).map(([name, lon, lat]) => [name, lon, lat]))
       .map(([text, lon, lat, home]) => {
         const el = document.createElement("div");
         el.className = "lab" + (home ? " home" : "");
-        el.textContent = text;
+        el.textContent = text === "✈" ? tr("to_france") : text;
         document.getElementById("labels").appendChild(el);
         const [x, z] = geo(lon, lat);
-        return { el, pos: new T.Vector3(x, Math.max(H(x, z), 0) + 1.5, z) };
+        return { el, flag: text === "✈", pos: new T.Vector3(x, Math.max(H(x, z), 0) + 1.5, z) };
       });
 
       /* ---------- Thème jour / nuit ---------- */
@@ -1788,13 +1958,13 @@
         }
         if (raycaster.intersectObject(me, true)[0]) {
           walk.pop = 1;
-          toast("C’est moi ! 👋");
+          toast(tr("itsme"));
           return;
         }
         const ground = raycaster.intersectObject(terrain)[0];
         if (!ground) return;
         const { x, z } = ground.point;
-        if (H(x, z) < 0.2) { toast("On ne marche pas sur l’eau… 🌊"); return; }
+        if (H(x, z) < 0.2) { toast(tr("water")); return; }
         walk.dest = { x, z };
         if (mode !== "follow") enterFollow();
       }
@@ -1844,7 +2014,11 @@
       }, { passive: false });
 
       // Clavier : touches physiques WASD (= ZQSD sur un clavier AZERTY)
-      addEventListener("keydown", (e) => { if (/^Key[WASD]$/.test(e.code)) keys.add(e.code); });
+      addEventListener("keydown", (e) => {
+        if (!/^(Key[WASD]|Arrow(Left|Right|Up|Down))$/.test(e.code)) return;
+        if (e.code.startsWith("Arrow") && !frozen) e.preventDefault();
+        keys.add(e.code);
+      });
       addEventListener("keyup", (e) => keys.delete(e.code));
       addEventListener("blur", () => keys.clear());
 
@@ -1895,7 +2069,15 @@
         }
       }
 
-      function updateCamera(t) {
+      function updateCamera(t, dt = 0.016) {
+        // Flèches : tourner / incliner la caméra, même en marchant (WASD en même temps)
+        const turn = (keys.has("ArrowLeft") ? 1 : 0) - (keys.has("ArrowRight") ? 1 : 0);
+        const tilt = (keys.has("ArrowDown") ? 1 : 0) - (keys.has("ArrowUp") ? 1 : 0);
+        if ((turn || tilt) && !overview) {
+          swayOn = false;
+          az += turn * 1.8 * dt;
+          el = clamp(el + tilt * dt, 0.25, 1.1);
+        }
         mix += ((overview ? 1 : 0) - mix) * 0.06;
         const wantRadius = overview ? 168 : preview ? 46 : radiusGoal;
         radius += (wantRadius - radius) * 0.06;
@@ -1937,7 +2119,7 @@
 
         const t = reduceMotion ? 0 : ms * 0.001;
         updateAvatar(dt, t);
-        if (!frozen) updateCamera(t);
+        if (!frozen) updateCamera(t, dt);
 
         // Vagues (une image sur deux)
         if (frameNo % 2 === 0) {
@@ -2035,11 +2217,18 @@
       resize();
       requestAnimationFrame(frame);
 
-      return { flyTo, clearFocus, warp, setOverview, freeze, follow, takeOff, toast };
+      // Met à jour les textes de la scène quand la langue change
+      function refreshLang() {
+        if (countEl) countEl.textContent = `🔎 ${tr("bestiary")} ${foundCount}/${CREATURES.length}`;
+        LABELS.forEach((l) => { if (l.flag) l.el.textContent = tr("to_france"); });
+      }
+      refreshLang();
+
+      return { flyTo, clearFocus, warp, setOverview, freeze, follow, takeOff, toast, refreshLang };
     })();
 
     /* =====================================================================
-       3. INTERFACE DE JEU : écran titre, barre d’actions, fenêtres, secrets
+       3. INTERFACE DE JEU : écran titre, barre d’actions, fenêtres, langue, secrets
        ===================================================================== */
     const $ = (sel) => document.querySelector(sel);
     const dlg = $("#dlg");
@@ -2052,6 +2241,7 @@
     let lastOpened = "";
     let finished = false;
     let typed = "";
+    let current = null; // fenêtre ouverte : { id, ic, color, title(), html(), after }
 
     /* ---------- Portraits (avec un clignement des yeux) ---------- */
     const livePortraits = [$("#heroPortrait"), $("#hudPortrait")];
@@ -2066,10 +2256,8 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "slot";
-      b.title = s.sub;
       b.style.setProperty("--c", s.c);
-      b.setAttribute("aria-label", `${s.label} — ${s.sub}`);
-      b.innerHTML = `<span class="k">${i + 1}</span><i class="ic">${s.ic}</i><span class="lb">${s.label}</span><span class="ok">✓</span>`;
+      b.innerHTML = `<span class="k">${i + 1}</span><i class="ic">${s.ic}</i><span class="lb"></span><span class="ok">✓</span>`;
       b.addEventListener("mouseenter", () => World.flyTo(s.focus)); // aperçu : la caméra survole le lieu
       b.addEventListener("mouseleave", () => World.clearFocus());
       b.addEventListener("click", () => openSection(i));
@@ -2080,25 +2268,30 @@
     function updateProgress() {
       const n = visited.size;
       $("#xpBar").style.width = `${(n / SECTIONS.length) * 100}%`;
-      $("#xpLabel").textContent = `QUÊTES ${n}/${SECTIONS.length}`;
+      $("#xpLabel").textContent = `${tr("quests")} ${n}/${SECTIONS.length}`;
       slots.forEach((s, i) => s.classList.toggle("done", visited.has(SECTIONS[i].id)));
       if (n === SECTIONS.length && !finished) {
         finished = true;
-        World.toast("Toutes les quêtes sont terminées ! La touche R ouvre le dossier de candidature.");
+        World.toast(tr("quests_done"));
       }
     }
 
     /* ---------- Fenêtres ---------- */
-    function openWindow({ id, title, ic, color, html, after }) {
-      World.freeze(true); // la caméra ne bouge plus derrière la fenêtre
-      win.style.setProperty("--wc", color);
+    function paintWindow() {
+      const w = current;
+      win.style.setProperty("--wc", w.color);
       win.innerHTML = `
-        <header class="wbar"><span class="ic">${ic}</span><h2 id="dt">${title}</h2><button class="x" type="button" aria-label="Fermer">✕</button></header>
-        <div class="wbody">${html}</div>`;
+        <header class="wbar"><span class="ic">${w.ic}</span><h2 id="dt">${w.title()}</h2><button class="x" type="button" aria-label="×">✕</button></header>
+        <div class="wbody">${w.html()}</div>`;
       win.querySelector(".x").addEventListener("click", () => dlg.close());
       drawPortraits(win);
-      if (after) after(win);
-      if (location.hash !== "#" + id) location.hash = id;
+      if (w.after) w.after(win);
+    }
+    function openWindow(w) {
+      World.freeze(true); // la caméra ne bouge plus derrière la fenêtre
+      current = w;
+      paintWindow();
+      if (location.hash !== "#" + w.id) location.hash = w.id;
       dlg.showModal();
       win.scrollTop = 0;
     }
@@ -2109,15 +2302,16 @@
       visited.add(s.id);
       updateProgress();
       World.warp(s.focus); // mini-moi se téléporte sur place
-      openWindow({ id: s.id, title: s.title, ic: s.ic, color: s.c, html: s.render(), after: s.after });
+      openWindow({ id: s.id, ic: s.ic, color: s.c, title: s.title, html: s.render, after: s.after });
     }
     function openDossier() {
       lastOpened = "recruteur";
-      openWindow({ id: "recruteur", title: "DOSSIER DE CANDIDATURE", ic: "⚡", color: "#ffc233", html: renderDossier() });
+      openWindow({ id: "recruteur", ic: "⚡", color: "#ffc233", title: () => tx("DOSSIER DE CANDIDATURE", "APPLICATION FILE"), html: renderDossier, after: afterDossier });
     }
     dlg.addEventListener("close", () => {
       if (dlg.open) return; // la fenêtre vient d’être rouverte (ex. contact → dossier)
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      current = null;
       World.freeze(false);
       if (lastOpened === "formation") World.takeOff(); // l’avion part vers la France
       slots[selected].focus({ preventScroll: true });
@@ -2125,36 +2319,60 @@
     });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
-    /* ---------- Démarrage, vue d’ensemble, thème, secrets ---------- */
-    function startGame() {
-      if (!document.body.classList.contains("intro")) return;
-      document.body.classList.remove("intro");
-    }
-    function setOverview(on) {
-      document.body.classList.toggle("ov", on);
-      ovBtn.setAttribute("aria-pressed", String(on));
-      ovBtn.children[0].textContent = on ? "↩" : "🗺️";
-      ovBtn.children[1].textContent = on ? " RETOUR" : " VUE D’ENSEMBLE";
-      World.setOverview(on);
-      World.clearFocus();
-    }
+    /* ---------- Vue d’ensemble, thème, langue ---------- */
     const isNight = () => {
       const t = document.documentElement.getAttribute("data-theme");
       return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
     };
-    function syncTheme() {
-      themeBtn.firstChild.textContent = isNight() ? "☀️" : "🌙";
-      themeBtn.lastElementChild.textContent = isNight() ? " CLAIR" : " OBSCUR";
+    function syncButtons() {
+      const ov = document.body.classList.contains("ov");
+      ovBtn.children[0].textContent = ov ? "↩" : "🗺️";
+      ovBtn.children[1].textContent = ov ? tr("a_back") : tr("a_overview");
+      themeBtn.children[0].textContent = isNight() ? "☀️" : "🌙";
+      themeBtn.children[1].textContent = isNight() ? tr("a_light") : tr("a_dark");
+    }
+    function setOverview(on) {
+      document.body.classList.toggle("ov", on);
+      ovBtn.setAttribute("aria-pressed", String(on));
+      syncButtons();
+      World.setOverview(on);
+      World.clearFocus();
     }
     function toggleTheme() {
       document.documentElement.setAttribute("data-theme", isNight() ? "light" : "dark");
-      syncTheme();
+      syncButtons();
+    }
+    function applyLang() {
+      document.documentElement.lang = LANG;
+      document.title = tr("doc_title");
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+      document.querySelectorAll("[data-act='lang']").forEach((b) => {
+        b.innerHTML = LANG === "fr" ? "🌐 <b>FR</b> | EN" : "🌐 FR | <b>EN</b>";
+        b.setAttribute("aria-label", tr("lang_label"));
+      });
+      slots.forEach((b, i) => {
+        const s = SECTIONS[i];
+        b.querySelector(".lb").textContent = s.label();
+        b.title = s.sub();
+        b.setAttribute("aria-label", `${s.label()} — ${s.sub()}`);
+      });
+      syncButtons();
+      updateProgress();
+      World.refreshLang();
+      if (dlg.open && current) { const top = win.scrollTop; paintWindow(); win.scrollTop = top; }
+    }
+    function setLang(l) {
+      LANG = l;
+      try { localStorage.setItem("lang", l); } catch (e) { /* ignoré */ }
+      applyLang();
     }
     function toggleBackrooms() {
       const on = document.body.classList.toggle("br");
-      World.toast(on ? "Noclip réussi… Niveau 0. Bonne chance. (retape « noclip » pour sortir)" : "Tu as retrouvé la réalité. Ouf.");
+      World.toast(tr(on ? "noclip_on" : "noclip_off"));
     }
-    syncTheme();
+    function startGame() {
+      if (document.body.classList.contains("intro")) document.body.classList.remove("intro");
+    }
 
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-act]");
@@ -2165,6 +2383,7 @@
       else if (act === "overview") setOverview(!document.body.classList.contains("ov"));
       else if (act === "me") { if (document.body.classList.contains("ov")) setOverview(false); World.follow(); }
       else if (act === "theme") toggleTheme();
+      else if (act === "lang") setLang(LANG === "fr" ? "en" : "fr");
     });
 
     document.addEventListener("keydown", (e) => {
@@ -2175,16 +2394,17 @@
       }
       if (dlg.open) return;
       const key = e.key.toLowerCase();
-      const inIntro = document.body.classList.contains("intro");
-      if (inIntro) {
+      if (document.body.classList.contains("intro")) {
         if (e.key === "Enter" && !e.target.closest("button, a")) { e.preventDefault(); startGame(); }
         else if (key === "r") { startGame(); openDossier(); }
+        else if (key === "l") setLang(LANG === "fr" ? "en" : "fr");
         return;
       }
       if (e.key === "Escape" && document.body.classList.contains("ov")) setOverview(false);
       else if (key === "o") setOverview(!document.body.classList.contains("ov"));
       else if (key === "r") openDossier();
       else if (key === "t") toggleTheme();
+      else if (key === "l") setLang(LANG === "fr" ? "en" : "fr");
       else if (/^[1-6]$/.test(e.key)) openSection(Number(e.key) - 1);
     });
 
@@ -2198,6 +2418,7 @@
       else if (dlg.open) dlg.close();
     }
     window.addEventListener("hashchange", route);
+    applyLang();
     route();
   </script>
 </body>
